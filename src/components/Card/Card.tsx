@@ -1,10 +1,26 @@
+interface CardProps {
+    rank: string;
+    suit: string;
+}
 
-const Card = () => {
+const Card: React.FC<CardProps> = (props) => {
+    let suitSymbol = '';
+
+    if (props.suit === 'diams') {
+        suitSymbol = '♦';
+    } else if (props.suit === 'hearts') {
+        suitSymbol = '♥';
+    } else if (props.suit === 'clubs') {
+        suitSymbol = '♣';
+    } else if (props.suit === 'spades') {
+        suitSymbol = '♠';
+    }
+
     return (
-        <span className="card rank-k diams">
-            <span className="rank">K</span>
-            <span className="suit">♦️</span>
-        </span>
+        <span className="card">
+      <span className="rank">{props.rank}</span>
+      <span className="suit">{suitSymbol}</span>
+    </span>
     );
 };
 
