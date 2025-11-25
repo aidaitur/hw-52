@@ -1,5 +1,6 @@
 import './App.css';
 import CardDeck from './lib/CardDeck';
+import PokerHand from './lib/PokerHand';
 
 const App = () => {
     const deck = new CardDeck();
@@ -7,6 +8,9 @@ const App = () => {
     const takeCards = () => {
         const newCards = deck.getCards(5);
         showCards(newCards);
+
+        const pokerHand = new PokerHand(newCards);
+        showCombination(pokerHand.getCombination());
     };
 
     const showCards = (cardsToShow: { rank: string; suit: string }[]) => {
@@ -23,6 +27,15 @@ const App = () => {
         }
     };
 
+    const showCombination = (combination: string) => {
+        const comboContainer = document.getElementById('combinationContainer');
+        if (comboContainer === null) {
+            return;
+        }
+
+        comboContainer.innerText = `Текущая рука: ${combination}`;
+    };
+
     const showButtonOrText = () => {
         if (deck.cards.length > 0) {
             return <button onClick={takeCards}>Взять 5 карт</button>;
@@ -35,6 +48,7 @@ const App = () => {
         <div>
             {showButtonOrText()}
             <div id="cardsContainer" className="playingCards faceImages"></div>
+            <div id="combinationContainer" className="combination"></div>
         </div>
     );
 };
