@@ -1,3 +1,5 @@
+import React from 'react';
+
 interface CardProps {
     rank: string;
     suit: string;
@@ -6,15 +8,10 @@ interface CardProps {
 const Card: React.FC<CardProps> = (props) => {
     let suitSymbol = '';
 
-    if (props.suit === 'diams') {
-        suitSymbol = '♦';
-    } else if (props.suit === 'hearts') {
-        suitSymbol = '♥';
-    } else if (props.suit === 'clubs') {
-        suitSymbol = '♣';
-    } else if (props.suit === 'spades') {
-        suitSymbol = '♠';
-    }
+    if (props.suit === 'diams') suitSymbol = '♦';
+    else if (props.suit === 'hearts') suitSymbol = '♥';
+    else if (props.suit === 'clubs') suitSymbol = '♣';
+    else if (props.suit === 'spades') suitSymbol = '♠';
 
     return (
         <span className="card">

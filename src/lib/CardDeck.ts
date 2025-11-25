@@ -1,9 +1,8 @@
-import Card from "./Card";
+import Card from './Card';
 
 class CardDeck {
     suits = ['diams', 'hearts', 'clubs', 'spades'];
-    ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
-
+    ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
     cards: Card[] = [];
 
     constructor() {
@@ -15,22 +14,16 @@ class CardDeck {
     }
 
     getCard() {
-        if (this.cards.length === 0) {
-            return null;
-        }
-
+        if (this.cards.length === 0) return null;
         const index = Math.floor(Math.random() * this.cards.length);
-        const removed = this.cards.splice(index, 1);
-        return removed[0];
+        return this.cards.splice(index, 1)[0];
     }
 
     getCards(howMany: number) {
         const result: Card[] = [];
         for (let i = 0; i < howMany; i++) {
             const card = this.getCard();
-            if (card !== null) {
-                result.push(card);
-            }
+            if (card) result.push(card);
         }
         return result;
     }
