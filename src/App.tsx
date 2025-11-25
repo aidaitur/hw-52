@@ -13,18 +13,20 @@ const App: React.FC = () => {
     const takeCards = () => {
         const newCards = deck.getCards(5);
         setHand(newCards);
-
         const pokerHand = new PokerHand(newCards);
         setCombination(pokerHand.getCombination());
     };
 
+    let buttonOrText;
+    if (deck.cards.length > 0) {
+        buttonOrText = <button onClick={takeCards}>Взять 5 карт</button>;
+    } else {
+        buttonOrText = <p>Колода пустая</p>;
+    }
+
     return (
         <div>
-            {deck.cards.length > 0 ? (
-                <button onClick={takeCards}>Взять 5 карт</button>
-            ) : (
-                <p>Колода пустая</p>
-            )}
+            {buttonOrText}
             <div id="cardsContainer" className="playingCards faceImages">
                 {hand.map((c, i) => (
                     <Card key={i} rank={c.rank} suit={c.suit} />
